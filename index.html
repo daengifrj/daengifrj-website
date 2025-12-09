@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAEng - IFRJ Campus Niterói</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        da: {
+                            light: '#4ade80', 
+                            primary: '#15803d', 
+                            dark: '#14532d', 
+                            accent: '#dcfce7',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2315803d' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        /* Utilitário para esconder seções */
+        .hidden-section {
+            display: none;
+        }
+        /* Animação suave de entrada */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <nav class="bg-da-primary text-white fixed w-full z-50 shadow-lg">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" onclick="showHome(event)" class="flex items-center space-x-2 group">
+                    <div class="bg-white text-da-primary p-2 rounded-full h-10 w-10 flex items-center justify-center font-bold text-xl group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-bold block leading-none">DAEng</span>
+                        <span class="text-xs text-green-200 font-light tracking-wider">IFRJ Niterói</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#home" onclick="showHome()" class="hover:text-green-200 transition">Início</a>
+                    <a href="#sobre" onclick="showHome()" class="hover:text-green-200 transition">Sobre</a>
+                    <a href="#gestao" onclick="showHome()" class="hover:text-green-200 transition">Gestão</a>
+                    <a href="#noticias" onclick="showHome()" class="hover:text-green-200 transition">Notícias</a>
+                    <a href="#documentos" onclick="showHome()" class="hover:text-green-200 transition">Documentos</a>
+                </div>
+
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#contato" onclick="showHome()" class="bg-white text-da-primary px-5 py-2 rounded-full font-bold hover:bg-green-100 transition shadow-md">
+                        Fale Conosco
+                    </a>
+                </div>
+
+                <!-- Mobile Button -->
+                <button id="mobile-menu-btn" class="md:hidden focus:outline-none text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-da-dark pb-4">
+            <a href="#home" onclick="showHome(); toggleMenu()" class="block py-2 px-4 hover:bg-da-primary">Início</a>
+            <a href="#sobre" onclick="showHome(); toggleMenu()" class="block py-2 px-4 hover:bg-da-primary">Sobre</a>
+            <a href="#noticias" onclick="showHome(); toggleMenu()" class="block py-2 px-4 hover:bg-da-primary">Notícias</a>
+            <a href="#contato" onclick="showHome(); toggleMenu()" class="block py-2 px-4 bg-green-600 text-center mx-4 rounded mt-2">Fale Conosco</a>
+        </div>
+    </nav>
+
+    <!-- CONTAINER PRINCIPAL (HOME) -->
+    <main id="main-view">
+        
+        <!-- Hero Section -->
+        <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-da-dark">
+            <div class="absolute inset-0 z-0 opacity-20">
+                <img src="https://images.unsplash.com/photo-1581092921461-eab62e97a783?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80" alt="Engenharia" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="container mx-auto px-4 relative z-10 text-center md:text-left">
+                <div class="md:w-2/3">
+                    <span class="inline-block bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full mb-4 uppercase tracking-wide shadow-sm">Gestão 2024-2025</span>
+                    <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 leading-tight">
+                        A voz da Engenharia no <span class="text-green-400">IFRJ Campus Niterói</span>
+                    </h1>
+                    <p class="text-lg text-gray-200 mb-8 leading-relaxed max-w-2xl">
+                        O Diretório Acadêmico das Engenharias luta pelos direitos dos estudantes, promove eventos acadêmicos e integra a comunidade discente.
+                    </p>
+                    <div class="flex flex-col md:flex-row gap-4 justify-center md:justify-start">
+                        <a href="#noticias" class="bg-da-primary hover:bg-green-600 text-white px-8 py-3 rounded-lg font-bold transition shadow-lg text-center">
+                            Ver Eventos
+                        </a>
+                        <a href="https://ifrj.edu.br" target="_blank" class="bg-transparent border-2 border-white hover:bg-white hover:text-da-dark text-white px-8 py-3 rounded-lg font-bold transition text-center">
+                            Site do IFRJ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sobre Section -->
+        <section id="sobre" class="py-20 bg-white hero-pattern">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-4">Nossa Missão</h2>
+                    <div class="w-20 h-1 bg-da-primary mx-auto"></div>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">
+                        Trabalhamos para garantir a qualidade do ensino e a integração entre os alunos.
+                    </p>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-md transition border-b-4 border-da-primary">
+                        <div class="bg-green-100 w-14 h-14 rounded-lg flex items-center justify-center text-da-primary text-2xl mb-6">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Representação</h3>
+                        <p class="text-gray-600">Atuamos nos conselhos de campus para levar as demandas dos estudantes.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-md transition border-b-4 border-da-primary">
+                        <div class="bg-green-100 w-14 h-14 rounded-lg flex items-center justify-center text-da-primary text-2xl mb-6">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Eventos</h3>
+                        <p class="text-gray-600">Semana da Engenharia, palestras e visitas técnicas.</p>
+                    </div>
+                    <div class="bg-gray-50 p-8 rounded-2xl shadow-sm hover:shadow-md transition border-b-4 border-da-primary">
+                        <div class="bg-green-100 w-14 h-14 rounded-lg flex items-center justify-center text-da-primary text-2xl mb-6">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Carteirinha</h3>
+                        <p class="text-gray-600">Auxílio na emissão da carteirinha estudantil.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gestão Section -->
+        <section id="gestao" class="py-20 bg-da-accent">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Gestão Atual</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl shadow p-6 text-center">
+                        <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-lg">Ana Silva</h4>
+                        <p class="text-xs text-da-primary font-bold uppercase mb-2">Presidência</p>
+                        <p class="text-sm text-gray-500">Eng. Produção</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow p-6 text-center">
+                        <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                             <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-lg">Carlos Souza</h4>
+                        <p class="text-xs text-da-primary font-bold uppercase mb-2">Vice-Presidência</p>
+                        <p class="text-sm text-gray-500">Eng. Mecânica</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow p-6 text-center">
+                        <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-lg">Beatriz Costa</h4>
+                        <p class="text-xs text-da-primary font-bold uppercase mb-2">Tesouraria</p>
+                        <p class="text-sm text-gray-500">Eng. Química</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow p-6 text-center">
+                        <div class="w-24 h-24 bg-gray-300 rounded-full mx-auto mb-4 overflow-hidden">
+                            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover">
+                        </div>
+                        <h4 class="font-bold text-lg">João Mendes</h4>
+                        <p class="text-xs text-da-primary font-bold uppercase mb-2">Comunicação</p>
+                        <p class="text-sm text-gray-500">Eng. Computação</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notícias / Eventos Section -->
+        <section id="noticias" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Acontece no IFRJ</h2>
+                
+                <!-- O conteúdo será injetado via JS -->
+                <div id="news-grid" class="grid md:grid-cols-2 gap-10">
+                    <!-- Javascript vai preencher aqui -->
+                </div>
+
+                <!-- Botão Ver Todos -->
+                <div id="view-all-btn-container" class="text-center mt-12 hidden">
+                    <button onclick="openAllNews()" class="inline-block border-2 border-da-primary text-da-primary hover:bg-da-primary hover:text-white font-bold py-3 px-8 rounded-full transition duration-300">
+                        Ver todas as postagens
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Documentos -->
+        <section id="documentos" class="py-16 bg-da-dark text-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-8">Transparência</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                    <a href="#" class="bg-white/10 p-6 rounded-lg hover:bg-white/20 transition backdrop-blur-sm">
+                        <i class="fa-solid fa-file-pdf text-3xl mb-2 text-green-400"></i>
+                        <h3 class="font-bold">Estatuto</h3>
+                    </a>
+                    <a href="#" class="bg-white/10 p-6 rounded-lg hover:bg-white/20 transition backdrop-blur-sm">
+                        <i class="fa-solid fa-clipboard-list text-3xl mb-2 text-green-400"></i>
+                        <h3 class="font-bold">Atas</h3>
+                    </a>
+                    <a href="#" class="bg-white/10 p-6 rounded-lg hover:bg-white/20 transition backdrop-blur-sm">
+                        <i class="fa-solid fa-scale-balanced text-3xl mb-2 text-green-400"></i>
+                        <h3 class="font-bold">Contas</h3>
+                    </a>
+                    <a href="#" class="bg-white/10 p-6 rounded-lg hover:bg-white/20 transition backdrop-blur-sm">
+                        <i class="fa-solid fa-book text-3xl mb-2 text-green-400"></i>
+                        <h3 class="font-bold">Manual</h3>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CONTAINER ARQUIVO DE TODAS AS NOTÍCIAS (Escondido por padrão) -->
+    <section id="all-news-view" class="hidden-section pt-32 pb-20 fade-in flex-grow bg-gray-50">
+        <div class="container mx-auto px-4">
+            <button onclick="closeAllNews()" class="mb-8 flex items-center text-da-primary font-bold hover:underline transition">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Voltar para Início
+            </button>
+            
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-8">Todas as Publicações</h1>
+            
+            <div id="all-news-grid" class="grid md:grid-cols-3 gap-8">
+                <!-- Javascript vai preencher aqui -->
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTAINER INDIVIDUAL DO POST (Escondido por padrão) -->
+    <article id="post-view" class="hidden-section pt-32 pb-20 fade-in flex-grow">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <!-- Botão Voltar -->
+            <button onclick="closePost()" class="mb-8 flex items-center text-da-primary font-bold hover:underline transition">
+                <i class="fa-solid fa-arrow-left mr-2"></i> Voltar
+            </button>
+
+            <!-- Conteúdo do Artigo -->
+            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-gray-100">
+                <div class="h-64 md:h-96 w-full relative">
+                    <img id="post-image" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                    <div class="absolute bottom-0 left-0 p-8 text-white">
+                        <span id="post-category" class="bg-da-primary px-3 py-1 rounded text-xs font-bold uppercase tracking-wide">Evento</span>
+                        <h1 id="post-title" class="text-3xl md:text-5xl font-bold mt-2 leading-tight">Título do Post</h1>
+                        <p id="post-date" class="mt-2 text-gray-200 opacity-90"><i class="fa-regular fa-clock mr-1"></i> 12 de Dezembro, 2023</p>
+                    </div>
+                </div>
+
+                <div class="p-8 md:p-12">
+                    <div id="post-content" class="prose prose-lg prose-green max-w-none text-gray-600 leading-relaxed">
+                        <!-- Texto do post aqui -->
+                    </div>
+
+                    <!-- Rodapé do Post -->
+                    <div class="mt-12 pt-8 border-t border-gray-100 flex justify-between items-center">
+                        <div class="text-sm text-gray-500">
+                            Escrito por <span class="font-bold text-gray-800">Comunicação DAEng</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <span class="text-gray-400 text-sm mr-2 self-center">Compartilhar:</span>
+                            <button class="text-gray-400 hover:text-da-primary text-lg"><i class="fa-brands fa-whatsapp"></i></button>
+                            <button class="text-gray-400 hover:text-da-primary text-lg"><i class="fa-brands fa-twitter"></i></button>
+                            <button class="text-gray-400 hover:text-da-primary text-lg"><i class="fa-regular fa-envelope"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </article>
+
+    <!-- Footer -->
+    <footer id="contato" class="bg-gray-900 text-gray-300 py-12 border-t border-gray-800 mt-auto">
+        <div class="container mx-auto px-4 text-center md:text-left">
+            <div class="grid md:grid-cols-3 gap-10">
+                <div>
+                    <div class="flex items-center justify-center md:justify-start space-x-2 mb-4">
+                        <div class="bg-da-primary text-white p-1 rounded-full h-8 w-8 flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-gear text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">DAEng IFRJ</span>
+                    </div>
+                    <p class="text-sm">Rua Prof. Carlos Wenceslau, 343<br>Barreto, Niterói - RJ</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm">Links</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://ifrj.edu.br" class="hover:text-da-primary">Portal IFRJ</a></li>
+                        <li><a href="#" class="hover:text-da-primary">SUAP</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4 uppercase text-sm">Social</h4>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-instagram text-2xl"></i></a>
+                        <a href="#" class="hover:text-white"><i class="fa-brands fa-whatsapp text-2xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-xs text-gray-500">
+                &copy; 2024 DAEng IFRJ Niterói.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- BASE DE DADOS DE NOTÍCIAS (Expandida para teste) ---
+        const postsDB = [
+            {
+                id: 1,
+                title: "Semana Acadêmica das Engenharias 2024",
+                date: "20 DEZ, 2023",
+                category: "Evento Destaque",
+                image: "https://images.unsplash.com/photo-1523580846011-d3a5bc25702b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80",
+                summary: "Prepare-se para uma semana de imersão com minicursos, palestras e hackathon. Inscrições abertas em breve!",
+                content: `
+                    <p class="mb-4">Temos o prazer de anunciar a <strong>Semana Acadêmica das Engenharias 2024</strong>! Este evento foi planejado com muito carinho pela gestão atual para trazer o que há de mais novo no mercado de trabalho para dentro do nosso campus.</p>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-3 mt-6">O que vai rolar?</h3>
+                    <ul class="list-disc pl-5 mb-6 space-y-2">
+                        <li><strong>Palestras Magnas:</strong> Convidados de grandes empresas como Petrobras e Enel.</li>
+                        <li><strong>Minicursos:</strong> Python para Engenheiros, AutoCAD Avançado e Excel VBA.</li>
+                        <li><strong>Hackathon:</strong> Um desafio de 24h para resolver problemas reais da cidade de Niterói.</li>
+                    </ul>
+                    <p class="mb-4">As inscrições começarão no dia 05 de Janeiro através do sistema de eventos do IFRJ. Fiquem atentos ao nosso Instagram para não perderem as vagas, que são limitadas!</p>
+                `,
+                isHighlight: true
+            },
+            {
+                id: 2,
+                title: "Edital de Auxílio Permanência Publicado",
+                date: "15 NOV, 2023",
+                category: "Edital",
+                image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                summary: "Confira os prazos para envio da documentação no SUAP. Fique atento para não perder o benefício.",
+                content: `<p>A Direção de Assistência Estudantil publicou hoje o novo edital...</p>`,
+                isHighlight: false
+            },
+            {
+                id: 3,
+                title: "Reunião Aberta do DAEng",
+                date: "10 NOV, 2023",
+                category: "Transparência",
+                image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                summary: "Nesta quarta-feira, às 17h, no auditório principal. Pauta: Melhorias no RU e horários de ônibus.",
+                content: `<p>Convidamos todos os alunos para a nossa reunião mensal aberta...</p>`,
+                isHighlight: false
+            },
+            {
+                id: 4,
+                title: "Visita Técnica à Petrobras",
+                date: "05 NOV, 2023",
+                category: "Visita Técnica",
+                image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                summary: "Vagas limitadas para alunos do 5º período em diante. Inscrições na sala do DA.",
+                content: `<p>O DAEng conseguiu agendar uma visita técnica ao CENPES...</p>`,
+                isHighlight: false
+            },
+            // ADICIONANDO MAIS POSTS PARA TESTAR O LIMITE
+            {
+                id: 5,
+                title: "Nova Chapa Eleita",
+                date: "25 OUT, 2023",
+                category: "Eleições",
+                image: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                summary: "Com 70% dos votos, a Chapa 'Engenharia Unida' assume a gestão para 2024.",
+                content: `<p>Agradecemos a todos que votaram...</p>`,
+                isHighlight: false
+            },
+            {
+                id: 6,
+                title: "Workshop de Python",
+                date: "10 OUT, 2023",
+                category: "Curso",
+                image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                summary: "Aprenda o básico de Python para análise de dados neste sábado.",
+                content: `<p>Inscreva-se no laboratório 3...</p>`,
+                isHighlight: false
+            },
+            {
+                id: 7,
+                title: "Torneio de Futebol Intercursos",
+                date: "01 SET, 2023",
+                category: "Esporte",
+                image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?ixlib=rb-1.2.1&auto=format&fit=crop&w=300&q=80",
+                summary: "As inscrições para os times de futsal estão abertas.",
+                content: `<p>Monte seu time e venha participar...</p>`,
+                isHighlight: false
+            }
+        ];
+
+        // --- FUNÇÕES DE RENDERIZAÇÃO ---
+
+        function renderNewsFeed() {
+            const container = document.getElementById('news-grid');
+            let html = '';
+            
+            // 1. Achar o destaque
+            const highlight = postsDB.find(p => p.isHighlight) || postsDB[0];
+            
+            // Renderizar Destaque
+            html += `
+                <div onclick="openPost(${highlight.id})" class="relative rounded-2xl overflow-hidden shadow-lg group h-96 cursor-pointer md:col-span-1">
+                    <img src="${highlight.image}" alt="Evento" class="absolute inset-0 w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 p-8 text-white">
+                        <span class="bg-green-600 px-3 py-1 text-xs font-bold uppercase rounded mb-3 inline-block">${highlight.category}</span>
+                        <h3 class="text-2xl font-bold mb-2">${highlight.title}</h3>
+                        <p class="text-gray-300 mb-4 line-clamp-2">${highlight.summary}</p>
+                        <span class="inline-flex items-center font-bold text-green-400 hover:text-green-300">Ler mais <i class="fa-solid fa-arrow-right ml-2"></i></span>
+                    </div>
+                </div>
+            `;
+
+            // Renderizar Lista Lateral (APENAS 3 POSTS EXTRAS)
+            const remainingPosts = postsDB.filter(p => p.id !== highlight.id);
+            const sidePosts = remainingPosts.slice(0, 3); // PEGA APENAS OS PRIMEIROS 3
+
+            html += '<div class="flex flex-col space-y-6 md:col-span-1">';
+            sidePosts.forEach(post => {
+                html += `
+                    <div onclick="openPost(${post.id})" class="flex bg-gray-50 rounded-xl p-4 shadow-sm hover:shadow-md transition cursor-pointer group">
+                        <div class="flex-shrink-0 w-24 h-24 bg-gray-300 rounded-lg overflow-hidden">
+                             <img src="${post.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        </div>
+                        <div class="ml-4 flex flex-col justify-center">
+                            <span class="text-xs text-da-primary font-bold mb-1">${post.date}</span>
+                            <h4 class="font-bold text-lg text-gray-800 leading-tight group-hover:text-da-primary transition">${post.title}</h4>
+                            <p class="text-sm text-gray-500 mt-1 line-clamp-1">${post.summary}</p>
+                        </div>
+                    </div>
+                `;
+            });
+            html += '</div>';
+
+            container.innerHTML = html;
+
+            // Mostrar botão "Ver Todos" se houver mais posts do que os exibidos (1 destaque + 3 laterais = 4)
+            if (postsDB.length > 4) {
+                document.getElementById('view-all-btn-container').classList.remove('hidden');
+            }
+        }
+
+        // --- NAVEGAÇÃO SPA ---
+
+        let lastViewedSection = 'main-view'; // Para saber para onde voltar
+
+        function openPost(id) {
+            const post = postsDB.find(p => p.id === id);
+            if (!post) return;
+
+            // Salvar estado atual (se veio da home ou do arquivo)
+            if (!document.getElementById('all-news-view').classList.contains('hidden-section')) {
+                lastViewedSection = 'all-news-view';
+            } else {
+                lastViewedSection = 'main-view';
+            }
+
+            // Popular o view de post
+            document.getElementById('post-title').textContent = post.title;
+            document.getElementById('post-date').innerHTML = `<i class="fa-regular fa-clock mr-1"></i> ${post.date}`;
+            document.getElementById('post-category').textContent = post.category;
+            document.getElementById('post-image').src = post.image;
+            document.getElementById('post-content').innerHTML = post.content;
+
+            // Esconder todas as seções e mostrar post
+            document.getElementById('main-view').classList.add('hidden-section');
+            document.getElementById('all-news-view').classList.add('hidden-section');
+            document.getElementById('post-view').classList.remove('hidden-section');
+            
+            window.scrollTo(0, 0);
+        }
+
+        function closePost() {
+            document.getElementById('post-view').classList.add('hidden-section');
+            document.getElementById(lastViewedSection).classList.remove('hidden-section');
+            
+            if (lastViewedSection === 'main-view') {
+                 // Scroll para a seção de notícias na home
+                const newsSection = document.getElementById('noticias');
+                if(newsSection) {
+                    newsSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        function openAllNews() {
+            const container = document.getElementById('all-news-grid');
+            let html = '';
+
+            postsDB.forEach(post => {
+                html += `
+                    <div onclick="openPost(${post.id})" class="bg-white rounded-xl overflow-hidden shadow-md hover:shadow-xl transition cursor-pointer group flex flex-col h-full">
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="${post.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-2 right-2 bg-white/90 text-da-primary px-2 py-1 rounded text-xs font-bold shadow-sm">${post.category}</span>
+                        </div>
+                        <div class="p-5 flex-grow flex flex-col">
+                            <span class="text-xs text-gray-400 font-bold mb-1">${post.date}</span>
+                            <h4 class="font-bold text-lg text-gray-800 mb-2 group-hover:text-da-primary transition">${post.title}</h4>
+                            <p class="text-sm text-gray-500 line-clamp-3 mb-4 flex-grow">${post.summary}</p>
+                            <span class="text-da-primary text-sm font-bold mt-auto">Ler artigo <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+
+            document.getElementById('main-view').classList.add('hidden-section');
+            document.getElementById('all-news-view').classList.remove('hidden-section');
+            window.scrollTo(0, 0);
+        }
+
+        function closeAllNews() {
+            document.getElementById('all-news-view').classList.add('hidden-section');
+            document.getElementById('main-view').classList.remove('hidden-section');
+            
+            const newsSection = document.getElementById('noticias');
+            if(newsSection) {
+                newsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function showHome(event) {
+            document.getElementById('post-view').classList.add('hidden-section');
+            document.getElementById('all-news-view').classList.add('hidden-section');
+            document.getElementById('main-view').classList.remove('hidden-section');
+        }
+
+        // --- MENU MOBILE ---
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+        }
+
+        btn.addEventListener('click', toggleMenu);
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNewsFeed();
+        });
+
+    </script>
+</body>
+</html>
